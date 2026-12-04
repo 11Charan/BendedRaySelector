@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://riq3xiemsc1a"]
+
+[ext_resource type="Script" uid="uid://cqq14wgs7rvbq" path="res://Scripts/player.gd" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://d1m4hwggg4n2o" path="res://Scripts/left_hand.gd" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://cmojtjgii6qlg" path="res://Scripts/right_hand.gd" id="3_r0du0"]
+[ext_resource type="Script" uid="uid://cv3tahhqm05ey" path="res://Scripts/pointer.gd" id="4_cm0pq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7rkwe"]
+size = Vector2(20, 20)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7rkwe"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_csn46"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7rkwe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a6efr"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7rkwe"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7rkwe"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7rkwe"]
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.9
+
+[node name="Root" type="Node3D" unique_id=522297455]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1922163873]
+transform = Transform3D(0.99038494, -0.035562728, 0.13369016, 1.2649106e-09, 0.9663931, 0.25706887, -0.13833933, -0.2545971, 0.95710117, -0.17548752, 2.7739155, 5.590642)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1144152292]
+transform = Transform3D(1, 0, 0, 0, 0.6480807, 0.76157165, 0, -0.76157165, 0.6480807, 0, 2.0879972, 3.0867047)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=2137571417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6028528, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=822653698]
+mesh = SubResource("PlaneMesh_7rkwe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1301356352]
+shape = SubResource("WorldBoundaryShape3D_7rkwe")
+
+[node name="Box_RB" type="RigidBody3D" parent="." unique_id=1493500885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08719349, 0)
+physics_material_override = SubResource("PhysicsMaterial_csn46")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box_RB" unique_id=348385879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2486074, 0)
+shape = SubResource("BoxShape3D_7rkwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box_RB" unique_id=1821121658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24611145, 0)
+mesh = SubResource("BoxMesh_a6efr")
+
+[node name="Box_RB2" type="RigidBody3D" parent="." unique_id=2138369157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2479067, -0.08719349, 0)
+physics_material_override = SubResource("PhysicsMaterial_csn46")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box_RB2" unique_id=1706746028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2890674, 0)
+shape = SubResource("BoxShape3D_7rkwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box_RB2" unique_id=1831918773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28775847, 0)
+mesh = SubResource("BoxMesh_a6efr")
+
+[node name="Box_RB3" type="RigidBody3D" parent="." unique_id=1649662915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5738063, 0.13962036, 0)
+physics_material_override = SubResource("PhysicsMaterial_csn46")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box_RB3" unique_id=1977421477]
+shape = SubResource("BoxShape3D_7rkwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box_RB3" unique_id=1388104204]
+mesh = SubResource("BoxMesh_a6efr")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=141575342 node_paths=PackedStringArray("box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33017087, 4.029133)
+script = ExtResource("1_glv2v")
+box = NodePath("../Box_RB")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=778827812]
+shape = SubResource("CapsuleShape3D_7rkwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1356796687]
+mesh = SubResource("CapsuleMesh_7rkwe")
+
+[node name="LeftHand" type="Node3D" parent="Player" unique_id=1236472923]
+transform = Transform3D(1, 0, 0, 0, 0.056943785, 0.9983774, 0, -0.9983774, 0.056943785, -0.3984319, 0.41103935, -0.38381243)
+script = ExtResource("2_uu6xs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/LeftHand" unique_id=975562230]
+mesh = SubResource("CylinderMesh_7rkwe")
+
+[node name="RightHand" type="Node3D" parent="Player" unique_id=2078909790]
+transform = Transform3D(1, 0, 0, 0, 0.056943785, 0.9983774, 0, -0.9983774, 0.056943785, 0.41643012, 0.40449452, -0.36248708)
+script = ExtResource("3_r0du0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/RightHand" unique_id=1755092413]
+mesh = SubResource("CylinderMesh_7rkwe")
+
+[node name="Pointer3D" type="Node3D" parent="Player" unique_id=98814960 node_paths=PackedStringArray("left_hand", "right_hand", "target_box")]
+script = ExtResource("4_cm0pq")
+left_hand = NodePath("../LeftHand")
+right_hand = NodePath("../RightHand")
+target_box = NodePath("../../Box_RB2")
